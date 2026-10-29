@@ -1,0 +1,133 @@
+.meetVideoContainer {
+    display: flex;
+    height: 100vh;
+    background: rgb(1, 4, 48);
+    overflow: hidden;
+}
+
+/* left area: video grid + control bar */
+.stage {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* responsive grid, tiles stay aligned and resize like Meet/Zoom */
+.conferenceView {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 10px 90px;
+    align-content: center;
+    overflow-y: auto;
+}
+
+.tile {
+    position: relative;
+    background: #111;
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 180px;
+    max-height: 70vh;
+}
+
+.tile video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hostTile {
+    border: 3px solid #ffc107;
+    box-shadow: 0 0 12px rgba(255, 193, 7, 0.6);
+}
+
+.hostTile .nameTag {
+    background: #ffc107;
+    color: #000;
+    font-weight: bold;
+}
+
+.nameTag {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 0.85rem;
+}
+
+.waitingText {
+    position: absolute;
+    bottom: 90px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    margin: 0;
+}
+
+.buttonContainers {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.buttonContainers svg {
+    font-size: 2rem;
+}
+
+/* right sidebar (chat or participants) sits beside the video, not over it */
+.sidePanel {
+    width: 340px;
+    flex-shrink: 0;
+    height: 100vh;
+    box-sizing: border-box;
+    background: white;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidePanel h2 {
+    margin: 0 0 10px;
+}
+
+.chattingDisplay {
+    flex: 1;
+    overflow-y: auto;
+    margin: 10px 0;
+}
+
+.chattingArea {
+    display: flex;
+    gap: 8px;
+}
+
+.participantRow {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+@media (max-width: 800px) {
+    .sidePanel {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 85vw;
+        z-index: 10;
+    }
+}

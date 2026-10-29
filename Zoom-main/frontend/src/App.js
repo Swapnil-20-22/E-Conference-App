@@ -1,0 +1,43 @@
+import './App.css';
+import { Navigate, Route, BrowserRouter as Router, Routes } from 'react-router-dom';
+import LandingPage from './pages/landing';
+import Authentication from './pages/authentication';
+import { AuthProvider } from './contexts/AuthContext';
+import VideoMeetComponent from './pages/VideoMeet';
+import HomeComponent from './pages/home';
+import History from './pages/history';
+import NewMeeting from './pages/newMeeting';
+
+// logged-in users pressing Back/Forward to the login page are sent to Home instead
+function GuestOnly({ children }) {
+  return sessionStorage.getItem("token") ? <Navigate to="/home" replace /> : children;
+}
+
+function App() {
+  return (
+    <div className="App">
+
+      <Router>
+
+        <AuthProvider>
+
+
+          <Routes>
+
+            <Route path='/' element={<LandingPage />} />
+
+            <Route path='/auth' element={<GuestOnly><Authentication /></GuestOnly>} />
+
+            <Route path='/home' element={<HomeComponent />} />
+            <Route path='/history' element={<History />} />
+            <Route path='/new' element={<NewMeeting />} />
+            <Route path='/:url' element={<VideoMeetComponent />} />
+          </Routes>
+        </AuthProvider>
+
+      </Router>
+    </div>
+  );
+}
+
+export default App;

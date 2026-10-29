@@ -1,0 +1,71 @@
+.page {
+    min-height: 100vh;
+    background: #f6f7f9;
+    color: #202124;
+    font-family: Roboto, "Segoe UI", Arial, sans-serif;
+}
+
+.navBar {
+    padding: 10px 24px;
+    background: #fff;
+    border-bottom: 1px solid #e3e5e8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #1a73e8;
+}
+
+.box {
+    max-width: 480px;
+    margin: 48px auto;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #e3e5e8;
+    border-radius: 8px;
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+}
+
+.box h1 {
+    margin: 0 0 6px;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.hint {
+    margin: 0 0 20px;
+    color: #5f6368;
+}
+
+.label {
+    margin: 16px 0 6px;
+    font-size: 0.85rem;
+    color: #5f6368;
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #f1f3f4;
+    border-radius: 6px;
+    word-break: break-all;
+}
+
+.field span {
+    flex: 1;
+    font-size: 1.05rem;
+}
+
+.shareRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.start {
+    margin-top: 24px !important;
+}
