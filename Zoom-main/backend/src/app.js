@@ -23,7 +23,7 @@ app.use("/api/v1/users", userRoutes);
 
 const start = async () => {
     app.set("mongo_user")
-    const connectionDb = await mongoose.connect("mongodb://127.0.0.1:27017/zoomclone")
+    const connectionDb = await mongoose.connect("mongodb+srv://swapnildevravaru_db_user:2LMbikbIpTSzONO7@cluster0.5cxeqcm.mongodb.net/zoomclone?retryWrites=true&w=majority")
 
     console.log(`MONGO Connected DB HOst: ${connectionDb.connection.host}`)
     server.listen(app.get("port"), () => {
