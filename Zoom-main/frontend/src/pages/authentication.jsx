@@ -59,10 +59,12 @@ export default function Authentication() {
             }
         } catch (err) {
 
-            console.log(err);
-            let message = (err.response.data.message);
-            setError(message);
-        }
+    console.log(err);
+
+    let message = err.response?.data?.message || err.message || "Something went wrong. Please try again.";
+
+    setError(message);
+}
     }
 
 
