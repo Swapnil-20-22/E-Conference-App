@@ -24,12 +24,13 @@ const broadcastParticipants = (io, path) => {
 
 export const connectToSocket = (server) => {
     const io = new Server(server, {
-        cors: {
-            origin: "*",
-            methods: ["GET", "POST"],
-            allowedHeaders: ["*"],
-            credentials: true
-        }
+       cors: {
+    origin: [
+        "https://e-conference-app-six.vercel.app"
+    ],
+    methods: ["GET", "POST"],
+    credentials: true
+}
     });
 
 
